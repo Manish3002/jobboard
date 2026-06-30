@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #14213d;
+  --ink-soft: #2c3a5e;
+  --paper: #f5f3ef;
+  --paper-dim: #eae6dd;
+  --rule: #c9c2b3;
+  --amber: #e8a33d;
+  --teal: #3c6e71;
+  --red-stamp: #b1473f;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-paper-dim: var(--paper-dim);
+  --color-rule: var(--rule);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-stamp: var(--red-stamp);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jbmono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), Arial, sans-serif;
+  background-image: linear-gradient(var(--paper-dim) 1px, transparent 1px);
+  background-size: 100% 2.1rem;
+  background-attachment: local;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Punch holes for the catalog-card signature element */
+.catalog-card {
+  position: relative;
+  border: 1px solid var(--rule);
+  background: #fffdf9;
+}
+
+.catalog-card::before {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 -1.65rem 0 var(--paper), 0 1.65rem 0 var(--paper);
+  border: 1px solid var(--rule);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 640px) {
+  .catalog-card::before {
+    display: none;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+.stamp {
+  animation: stamp-in 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
